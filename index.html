@@ -49,13 +49,16 @@
       flex-direction: column;
     }
     .screen.active { display: flex; }
+    .screen { z-index: 1; }
 
     /* ── Shared header ── */
     .screen-header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: var(--surface);
+      background: rgba(22, 33, 62, 0.55);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
       padding: 1rem 1.25rem 0.75rem;
       border-bottom: 1px solid rgba(255,255,255,0.06);
       flex-shrink: 0;
@@ -94,6 +97,7 @@
     }
     .tab-btn svg { width: 22px; height: 22px; }
     .tab-btn.active { color: var(--accent); }
+    .tab-btn.active svg { filter: drop-shadow(0 0 6px rgba(233,69,96,0.65)); }
 
     /* ── Library screen ── */
     #cat-nav {
@@ -775,6 +779,119 @@
     .jw-row .journal-comment { padding-left: 1.6rem; margin-top: 0.35rem; }
 
     .workout-item.has-details { align-items: flex-start; }
+
+    /* ══ Effects adapted from React Bits (github.com/DavidHDev/react-bits) ══
+       Copyright (c) 2026 David Haz — MIT + Commons Clause. See THIRD_PARTY_NOTICES.md */
+
+    /* Aurora: soft moving glow behind the headers */
+    .aurora {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 300px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      filter: blur(50px);
+      opacity: 0.5;
+    }
+    .aurora span {
+      position: absolute;
+      width: 65vw;
+      height: 200px;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      animation: rb-aurora 16s ease-in-out infinite alternate;
+    }
+    .aurora span:nth-child(1) { background: #e94560; left: -15vw; top: -110px; }
+    .aurora span:nth-child(2) { background: #7c3aed; left: 25vw;  top: -130px; animation-duration: 20s; animation-delay: -6s; }
+    .aurora span:nth-child(3) { background: #ff8a3d; left: 55vw;  top: -120px; animation-duration: 24s; animation-delay: -12s; opacity: 0.6; }
+    @keyframes rb-aurora {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(12vw, 30px) scale(1.2); }
+      100% { transform: translate(-10vw, 10px) scale(0.9); }
+    }
+
+    /* Gradient Text: screen titles */
+    .screen-header h1 {
+      background: linear-gradient(90deg, #ff8fa3, #e94560, #a855f7, #ff8a3d, #ff8fa3);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rb-gradient 10s linear infinite;
+    }
+    @keyframes rb-gradient { to { background-position: 300% 0; } }
+
+    /* Shiny Text: sheen across today's workout title */
+    .shiny-text {
+      background: linear-gradient(110deg, var(--text) 35%, #ffffff 48%, #ffc2cc 52%, var(--text) 65%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rb-shine 3.5s linear infinite;
+    }
+    @keyframes rb-shine { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+
+    /* Spotlight Card: glow follows your finger / cursor */
+    .exercise-card, .workout-item, .saved-workout, .journal-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .exercise-card::before, .workout-item::before, .saved-workout::before, .journal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(233,69,96,0.22), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .lit::before { opacity: 1; }
+
+    /* Star Border: light travelling around today's workout */
+    .saved-workout.on {
+      border: 0;
+      padding: calc(0.75rem + 1.5px) calc(1rem + 1.5px);
+      background: rgba(233,69,96,0.35);
+    }
+    .sb-star {
+      position: absolute;
+      width: 300%;
+      height: 50%;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle, #ffb3c0, transparent 10%);
+    }
+    .sb-bottom { bottom: -12px; right: -250%; animation: rb-star-bottom 4.5s linear infinite alternate; }
+    .sb-top    { top: -12px;    left: -250%;  animation: rb-star-top 4.5s linear infinite alternate; }
+    .sb-cover {
+      position: absolute;
+      inset: 2px;
+      border-radius: 10px;
+      background: var(--card);
+      z-index: -1;
+      pointer-events: none;
+    }
+    @keyframes rb-star-bottom { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-100%); opacity: 0; } }
+    @keyframes rb-star-top    { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%);  opacity: 0; } }
+
+    /* Animated List: staggered entrance */
+    .rb-in { animation: rb-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+    @keyframes rb-pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Click Spark canvas */
+    #spark-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 400; pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora span, .screen-header h1, .shiny-text, .sb-star, .rb-in { animation: none !important; }
+    }
     .workout-item.has-details .workout-name { white-space: normal; }
     .workout-detail {
       font-size: 0.78rem;
@@ -798,6 +915,9 @@
   </style>
 </head>
 <body>
+
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas id="spark-canvas" aria-hidden="true"></canvas>
 
 <!-- ── Library Screen ── -->
 <div id="library-screen" class="screen active">
@@ -1340,6 +1460,7 @@
       </div>`;
 
     result.querySelector('.regen-btn').addEventListener('click', action.onClick);
+    animateIn(result);
     if (scroll) result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1418,6 +1539,7 @@
     }
     container.innerHTML = list.map(w => `
       <div class="saved-workout${w.id === pick ? ' on' : ''}" data-wid="${w.id}">
+        ${w.id === pick ? '<span class="sb-star sb-top"></span><span class="sb-star sb-bottom"></span><span class="sb-cover"></span>' : ''}
         <div class="workout-info">
           <div class="workout-name">${escHtml(w.name)}</div>
           <div class="workout-sub">${w.exercises.length} exercise${w.exercises.length === 1 ? '' : 's'}</div>
@@ -1443,6 +1565,7 @@
       w.note,
       'picked-result'
     );
+    document.querySelector('#picked-result .result-title')?.classList.add('shiny-text');
   }
 
   document.getElementById('saved-workouts').addEventListener('click', e => {
@@ -1933,7 +2056,100 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     if (target === 'journal-screen') { renderCalendar(); renderJournal(); updateFilterBar(); }
+    animateIn(document.getElementById(target));
   });
+
+  // ══ Effects adapted from React Bits (github.com/DavidHDev/react-bits) ══
+  // Copyright (c) 2026 David Haz — MIT + Commons Clause. See THIRD_PARTY_NOTICES.md
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CARD_SEL = '.exercise-card, .workout-item, .saved-workout, .journal-card';
+
+  // Animated List: stagger the cards in a container as they appear
+  function animateIn(root, max = 24) {
+    if (reducedMotion || !root) return;
+    [...root.querySelectorAll(CARD_SEL)].slice(0, max).forEach((el, i) => {
+      el.classList.remove('rb-in');
+      void el.offsetWidth; // restart the animation
+      el.style.setProperty('--i', i);
+      el.classList.add('rb-in');
+      el.addEventListener('animationend', () => el.classList.remove('rb-in'), { once: true });
+    });
+  }
+
+  // Spotlight Card: light follows the pointer, fades when you lift your finger
+  function moveSpotlight(e) {
+    const card = e.target.closest?.(CARD_SEL);
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    card.classList.add('lit');
+  }
+  document.addEventListener('pointerdown', moveSpotlight);
+  document.addEventListener('pointermove', moveSpotlight);
+  document.addEventListener('pointerout', e => {
+    const card = e.target.closest?.(CARD_SEL);
+    if (card && !card.contains(e.relatedTarget)) card.classList.remove('lit');
+  });
+  document.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse') return;
+    document.querySelectorAll('.lit').forEach(c => c.classList.remove('lit'));
+  });
+
+  // Click Spark: burst of lines when tapping buttons and workout cards
+  (() => {
+    if (reducedMotion) return;
+    const canvas = document.getElementById('spark-canvas');
+    const ctx = canvas.getContext('2d');
+    const sparks = [];
+    const COUNT = 8, RADIUS = 26, SIZE = 11, DURATION = 420;
+    const COLORS = ['#ff8fa3', '#e94560', '#ffd1d9'];
+    let raf = 0;
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    function draw(now) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        const p = (now - s.start) / DURATION;
+        if (p >= 1) { sparks.splice(i, 1); continue; }
+        const eased = 1 - Math.pow(1 - p, 3);
+        const dist = eased * RADIUS;
+        const len = SIZE * (1 - eased);
+        ctx.strokeStyle = s.color;
+        ctx.globalAlpha = 1 - p * p;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.x + Math.cos(s.angle) * dist, s.y + Math.sin(s.angle) * dist);
+        ctx.lineTo(s.x + Math.cos(s.angle) * (dist + len), s.y + Math.sin(s.angle) * (dist + len));
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      raf = sparks.length ? requestAnimationFrame(draw) : 0;
+    }
+
+    document.addEventListener('pointerdown', e => {
+      if (!e.target.closest('button, .saved-workout')) return;
+      const start = performance.now();
+      for (let i = 0; i < COUNT; i++) {
+        sparks.push({
+          x: e.clientX, y: e.clientY, start,
+          angle: (2 * Math.PI * i) / COUNT,
+          color: COLORS[i % COLORS.length]
+        });
+      }
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+  })();
 
   // ── Boot ──────────────────────────────────────────────
   if ('serviceWorker' in navigator) {
