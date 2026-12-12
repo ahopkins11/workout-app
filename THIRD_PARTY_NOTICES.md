@@ -1,7 +1,7 @@
 # Third-party notices
 
 Some visual effects in index.html (Aurora, Gradient Text, Shiny Text, Star Border,
-Spotlight Card, Click Spark, Animated List) are adapted from React Bits:
+Spotlight Card, Animated List) are adapted from React Bits:
 https://github.com/DavidHDev/react-bits
 
 ---
