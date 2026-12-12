@@ -1,10 +1,11 @@
-const CACHE = 'workout-v3';
+const CACHE = 'workout-v4';
 const ASSETS = [
   './',
   './index.html',
   './exercises.json',
   './workouts.json',
-  './manifest.json'
+  './manifest.json',
+  './vendor/lenis.min.js'
 ];
 
 self.addEventListener('install', e => {
