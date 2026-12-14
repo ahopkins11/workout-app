@@ -937,6 +937,171 @@
       margin-bottom: 0.5rem;
     }
     .field-hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; }
+
+    /* ── Tappable exercise names (jump to Progress) ── */
+    .ex-link { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .ex-link.has-log {
+      text-decoration: underline dotted rgba(var(--accent-rgb),0.6);
+      text-underline-offset: 3px;
+    }
+    .ex-link:active { color: var(--accent); }
+
+    /* ── Editable journal entries ── */
+    .journal-card[data-entry-id], .jw-logged[data-entry-id] { cursor: pointer; }
+    .jw-logged[data-entry-id] { border-radius: 8px; }
+    .jw-logged[data-entry-id]:active { background: rgba(var(--accent-rgb),0.1); }
+
+    /* ── Last session's comment ── */
+    .last-comment {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .last-comment.expanded { white-space: pre-wrap; word-break: break-word; }
+    .jw-row .last-comment { padding-left: 1.6rem; }
+
+    .last-note {
+      background: rgba(var(--accent-rgb),0.1);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+    .last-note-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .last-note-label { font-weight: 800; color: var(--accent); }
+    .small-btn {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .small-btn:active { background: var(--accent); color: var(--on-accent); }
+
+    /* ── Whole-workout comments ── */
+    .jw-comment {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .jw-comment-btn { margin-top: 0.5rem; }
+    .workout-last-note { margin-bottom: 0.5rem; }
+    .ex-edit {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0 0.35rem;
+      flex-shrink: 0;
+      line-height: 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ex-edit:active { color: var(--accent); }
+
+    /* ── Progress screen ── */
+    #progress-screen { padding-bottom: 1.5rem; }
+    .prog-body { padding: 0.75rem 1.25rem 0; }
+    #prog-search { margin-bottom: 0.6rem; }
+    .prog-picker {
+      position: relative;
+      max-height: 6.6rem;
+      overflow-y: auto;
+      padding-bottom: 0.1rem;
+    }
+    .prog-picker .toggle-pill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prog-title { font-size: 1.15rem; font-weight: 700; text-transform: capitalize; margin: 1.1rem 0 0.6rem; }
+    .prog-toggles { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.9rem; }
+    .prog-note { font-size: 0.75rem; color: var(--muted); margin: -0.4rem 0 0.8rem; line-height: 1.4; }
+
+    .stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 0.75rem; }
+    .stat-tile {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 0.6rem 0.65rem;
+      min-width: 0;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+    .stat-value { font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-unit { font-size: 0.7rem; font-weight: 600; color: var(--muted); margin-left: 0.15rem; }
+    .stat-sub { font-size: 0.66rem; color: var(--muted); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-up { color: #4ade80; }
+    .stat-down { color: #f87171; }
+
+    .chart-wrap {
+      position: relative;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 0.5rem 0.4rem 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .chart-wrap svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .chart-grid { stroke: rgba(255,255,255,0.07); stroke-width: 1; }
+    .chart-axis { stroke: rgba(255,255,255,0.18); stroke-width: 1; }
+    .chart-tick { fill: var(--muted); font-size: 10px; font-family: inherit; }
+    .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+    .chart-area-top { stop-color: var(--accent); stop-opacity: 0.32; }
+    .chart-area-bottom { stop-color: var(--accent); stop-opacity: 0; }
+    .chart-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+    .chart-dot.on { fill: var(--accent); stroke: var(--on-accent); }
+    .chart-guide { stroke: rgba(var(--accent-rgb),0.5); stroke-width: 1; stroke-dasharray: 3 3; }
+    .chart-tip {
+      position: absolute;
+      top: 0.3rem;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid rgba(var(--accent-rgb),0.5);
+      border-radius: 8px;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    }
+    .chart-tip b { color: var(--accent); }
+    .chart-tip span { color: var(--muted); margin-left: 0.3rem; }
+    .chart-empty {
+      background: var(--card);
+      border-radius: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 2rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .prog-session-date { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+    .prog-session .journal-meta { margin-top: 0.35rem; }
+    .prog-entry { cursor: pointer; }
+    .prog-entry + .prog-entry { border-top: 1px solid rgba(255,255,255,0.06); margin-top: 0.5rem; padding-top: 0.15rem; }
   </style>
 </head>
 <body>
@@ -1042,12 +1207,26 @@
   <div id="journal-list"></div>
 </div>
 
+<!-- ── Progress Screen ── -->
+<div id="progress-screen" class="screen">
+  <div class="screen-header">
+    <h1>Progress</h1>
+    <p>Track your gains over time</p>
+  </div>
+
+  <div class="prog-body">
+    <input class="field-input" id="prog-search" type="search" placeholder="Search logged exercises..." autocomplete="off" />
+    <div class="toggle-grid prog-picker" id="prog-picker" data-lenis-prevent></div>
+    <div id="prog-detail"></div>
+  </div>
+</div>
+
 <!-- ── Add Entry Sheet ── -->
 <div class="overlay" id="overlay"></div>
 
 <div class="sheet" id="entry-sheet">
   <div class="sheet-handle"></div>
-  <div class="sheet-title">Log Workout</div>
+  <div class="sheet-title" id="entry-sheet-title">Log Workout</div>
 
   <div class="sheet-body">
     <div>
@@ -1080,6 +1259,10 @@
 
     <div>
       <div class="field-label">Comment</div>
+      <div class="last-note" id="f-last-note" style="display:none">
+        <div class="last-note-text"><span class="last-note-label" id="f-last-note-label">Last time:</span> <span id="f-last-note-text"></span></div>
+        <button type="button" class="small-btn" id="f-last-copy">Copy</button>
+      </div>
       <textarea class="field-input" id="f-comment" placeholder="How did it feel? Any notes..."></textarea>
     </div>
   </div>
@@ -1134,7 +1317,7 @@
 <!-- ── New Workout Sheet ── -->
 <div class="sheet" id="workout-sheet">
   <div class="sheet-handle"></div>
-  <div class="sheet-title">New Workout</div>
+  <div class="sheet-title" id="workout-sheet-title">New Workout</div>
 
   <div class="sheet-body">
     <div>
@@ -1152,6 +1335,24 @@
   <div class="sheet-footer">
     <button class="btn-cancel" id="w-cancel-btn">Cancel</button>
     <button class="btn-save" id="w-save-btn">Save Workout</button>
+  </div>
+</div>
+
+<!-- ── Workout Comment Sheet ── -->
+<div class="sheet" id="dw-comment-sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title" id="dwc-title">Workout Comment</div>
+
+  <div class="sheet-body">
+    <div>
+      <div class="field-label" id="dwc-label">How did the workout go?</div>
+      <textarea class="field-input" id="dwc-text" style="min-height:120px" placeholder="e.g. felt weak, cut leg press short / add a 4th set of hip thrusts next time"></textarea>
+    </div>
+  </div>
+
+  <div class="sheet-footer">
+    <button class="btn-cancel" id="dwc-cancel-btn">Cancel</button>
+    <button class="btn-save" id="dwc-save-btn">Save Comment</button>
   </div>
 </div>
 
@@ -1179,6 +1380,13 @@
       <polyline points="10 9 9 9 8 9"/>
     </svg>
     Journal
+  </button>
+  <button class="tab-btn" data-tab="progress-screen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+      <polyline points="16 7 22 7 22 13"/>
+    </svg>
+    Progress
   </button>
 </div>
 
@@ -1213,17 +1421,52 @@
     localStorage.setItem('workout-journal', JSON.stringify(entries));
   }
 
-  // Most recent log of an exercise by date. With beforeDate, only looks at
-  // days before it (so today's sets don't hide last session's numbers).
-  function getLastLogged(exerciseName, beforeDate = null) {
-    const name = exerciseName.toLowerCase();
-    let best = null;
-    for (const e of getJournal()) {
-      if (e.exercise.toLowerCase() !== name) continue;
-      if (beforeDate && e.date >= beforeDate) continue;
-      if (!best || e.date >= best.date) best = e;
+  const normName = s => String(s ?? '').trim().toLowerCase();
+  const toNum = v => {
+    const n = typeof v === 'number' ? v : parseFloat(v);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  // Sets of an entry as [{ weight, reps }], whichever shape it was saved in:
+  // new entries have sets: [{ weight, reps }], old ones have numeric
+  // sets/reps/weight fields (e.g. 3 sets of 10 reps at 50 lbs).
+  function entrySets(e) {
+    if (Array.isArray(e.sets)) {
+      return e.sets.map(s => ({ weight: toNum(s?.weight), reps: toNum(s?.reps) }));
     }
-    return best;
+    const weight = toNum(e.weight), reps = toNum(e.reps);
+    let n = Math.round(toNum(e.sets) || 0);
+    if (n <= 0 && (weight !== null || reps !== null)) n = 1;
+    return Array.from({ length: Math.min(n, 50) }, () => ({ weight, reps }));
+  }
+
+  // Later entries first: by date, then by when they were created (id is a timestamp)
+  const entryOrder = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.id) || 0) - (Number(a.id) || 0);
+
+  // Last session of an exercise before a date: every entry of it from the
+  // most recent day, combined. skipId leaves out one entry (the one being edited).
+  function getLastSession(exerciseName, beforeDate = null, skipId = null) {
+    const name = normName(exerciseName);
+    const matches = getJournal()
+      .filter(e => normName(e.exercise) === name && e.id !== skipId && (!beforeDate || e.date < beforeDate))
+      .sort(entryOrder);
+    if (!matches.length) return null;
+    const date = matches[0].date;
+    const entries = matches.filter(e => e.date === date).reverse(); // oldest first, in logged order
+    return {
+      date,
+      entries,
+      weightType: matches[0].weightType,
+      sets: entries.flatMap(entrySets),
+      comment: entries.map(e => (e.comment || '').trim()).filter(Boolean).join('\n')
+    };
+  }
+
+  function fmtShortDate(dateStr, withYear = false) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const opts = { month: 'short', day: 'numeric' };
+    if (withYear) opts.year = 'numeric';
+    return new Date(y, m - 1, d).toLocaleDateString('en-US', opts);
   }
 
   // ── Custom exercises ──────────────────────────────────
@@ -1313,10 +1556,13 @@
     closeAddExerciseSheet();
     closeSheet();
     closeWorkoutSheet();
+    closeDwCommentSheet();
   });
 
-  // Delete custom exercise
+  // Delete custom exercise / tap a name to see its progress
   document.getElementById('exercise-list').addEventListener('click', e => {
+    const link = e.target.closest('.ex-link[data-progress]');
+    if (link) { openProgress(link.dataset.progress); return; }
     const btn = e.target.closest('.ex-delete[data-exid]');
     if (!btn) return;
     const updated = getCustomExercises().filter(ex => ex.id !== btn.dataset.exid);
@@ -1331,6 +1577,7 @@
     const container = document.getElementById('exercise-list');
     const customs = getCustomExercises();
     const cats    = currentCat === 'all' ? Object.keys(exercises) : [currentCat];
+    const logged  = new Set(getJournal().map(e => normName(e.exercise)));
 
     let html = '';
     for (const cat of cats) {
@@ -1355,11 +1602,11 @@
         <div class="exercise-list">
           ${items.map(ex => `
             <div class="exercise-card${ex.custom ? ' custom-card' : ''}">
-              <span class="exercise-name">${ex.name}</span>
+              <span class="exercise-name ex-link${logged.has(normName(ex.name)) ? ' has-log' : ''}" data-progress="${escAttr(ex.name)}">${escHtml(ex.name)}</span>
               <div class="exercise-meta">
-                <span class="badge badge-muscle">${ex.muscle_group.replace(/_/g, ' ')}</span>
-                <span class="badge badge-equip">${ex.equipment.replace('_', ' / ')}</span>
-                ${ex.custom ? `<button class="ex-delete" data-exid="${ex.id}" aria-label="Remove">&#x2715;</button>` : ''}
+                <span class="badge badge-muscle">${escHtml(ex.muscle_group.replace(/_/g, ' '))}</span>
+                <span class="badge badge-equip">${escHtml(ex.equipment.replace('_', ' / '))}</span>
+                ${ex.custom ? `<button class="ex-delete" data-exid="${escAttr(ex.id)}" aria-label="Remove">&#x2715;</button>` : ''}
               </div>
             </div>`).join('')}
         </div>
@@ -1437,28 +1684,33 @@
 
   const equipLabel = e => e.replace('_', ' / ').replace(/\b\w/g, c => c.toUpperCase());
 
-  function lastLoggedLine(ex, beforeDate = todayStr()) {
-    const log = getLastLogged(ex.name, beforeDate);
+  // "Last (date): ..." for an exercise, plus last session's comment
+  // (one line, tap to expand). extraClass goes on both lines.
+  function lastLoggedLine(ex, beforeDate = todayStr(), extraClass = '') {
+    const log = getLastSession(ex.name, beforeDate);
     if (!log) return '';
     const bw = log.weightType === 'bodyweight';
     let setsStr = '';
-    if (Array.isArray(log.sets) && log.sets.length) {
-      if (bw) {
-        setsStr = log.sets.map(s => s.reps ?? '?').join('/') + ' reps';
-      } else {
-        setsStr = log.sets.map(s => `${s.weight ?? '?'}×${s.reps ?? '?'}`).join(' / ');
-      }
-    } else if (log.sets && log.reps) {
-      setsStr = `${log.sets}×${log.reps}`;
+    if (log.sets.length) {
+      setsStr = bw
+        ? log.sets.map(s => s.reps ?? '?').join('/') + ' reps'
+        : log.sets.map(s => `${s.weight ?? '?'}×${s.reps ?? '?'}`).join(' / ');
     }
-    const parts = [bw ? 'Bodyweight' : equipLabel(log.weightType)];
-    if (setsStr) parts.push(setsStr);
-    const [y, m, d] = log.date.split('-').map(Number);
-    const when = new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    return `<div class="workout-last"><span class="workout-last-label">Last (${when}):</span> ${parts.join(' &middot; ')}</div>`;
+    const parts = [bw ? 'Bodyweight' : escHtml(equipLabel(log.weightType || 'other'))];
+    if (setsStr) parts.push(escHtml(setsStr));
+    const cls = extraClass ? ' ' + extraClass : '';
+    return `<div class="workout-last${cls}"><span class="workout-last-label">Last (${fmtShortDate(log.date)}):</span> ${parts.join(' &middot; ')}</div>` +
+      (log.comment ? `<div class="last-comment${cls}" title="Tap to expand">&ldquo;${escHtml(log.comment)}&rdquo;</div>` : '');
   }
 
-  function renderWorkoutResult(title, workout, action, scroll = true, note = '', target = 'workout-result') {
+  // Tap a truncated last comment to see all of it
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.last-comment');
+    if (c) c.classList.toggle('expanded');
+  });
+
+  // extra: trusted HTML shown under the note (callers escape what goes in it)
+  function renderWorkoutResult(title, workout, action, scroll = true, note = '', target = 'workout-result', extra = '') {
     const result = document.getElementById(target);
     result.innerHTML = `
       <div class="result-header">
@@ -1466,6 +1718,7 @@
         <button class="regen-btn">${action.label}</button>
       </div>
       ${note ? `<div class="workout-note">${escHtml(note)}</div>` : ''}
+      ${extra}
       <div class="exercise-list">
         ${workout.map((ex, i) => {
           const sub = [
@@ -1520,11 +1773,13 @@
     const date = todayStr();
     const w = id && getAllWorkouts().find(x => x.id === id);
     if (w) {
+      const comment = map[date]?.comment;
       map[date] = {
         id: w.id,
         name: w.name,
         exercises: w.exercises.map(e => typeof e === 'string' ? e : e.name)
       };
+      if (comment) map[date].comment = comment; // the day's comment outlives a re-pick
     } else {
       delete map[date];
     }
@@ -1564,24 +1819,42 @@
       return;
     }
     container.innerHTML = list.map(w => `
-      <div class="saved-workout${w.id === pick ? ' on' : ''}" data-wid="${w.id}">
+      <div class="saved-workout${w.id === pick ? ' on' : ''}" data-wid="${escAttr(w.id)}">
         ${w.id === pick ? '<span class="sb-star sb-top"></span><span class="sb-star sb-bottom"></span><span class="sb-cover"></span>' : ''}
         <div class="workout-info">
           <div class="workout-name">${escHtml(w.name)}</div>
           <div class="workout-sub">${w.exercises.length} exercise${w.exercises.length === 1 ? '' : 's'}</div>
         </div>
         ${w.id === pick ? '<span class="today-tag">Today</span>' : ''}
-        ${w.builtIn ? '' : `<button class="ex-delete" data-delwid="${w.id}" aria-label="Delete workout">&#x2715;</button>`}
+        ${w.builtIn ? '' : `<button class="ex-edit" data-editwid="${escAttr(w.id)}" aria-label="Edit workout">&#x270E;</button><button class="ex-delete" data-delwid="${escAttr(w.id)}" aria-label="Delete workout">&#x2715;</button>`}
       </div>`).join('');
   }
 
+  // The most recent earlier day with a comment for this workout. Matches by
+  // id first, then by name (so it survives edits and workouts.json changes).
+  function lastWorkoutComment(w, beforeDate = todayStr()) {
+    const days = Object.entries(getDayWorkouts())
+      .filter(([date, dw]) => date < beforeDate && dw && (dw.comment || '').trim())
+      .sort((a, b) => b[0].localeCompare(a[0]));
+    const hit = days.find(([, dw]) => dw.id === w.id) ||
+                days.find(([, dw]) => normName(dw.name) === normName(w.name));
+    return hit ? { date: hit[0], comment: hit[1].comment.trim() } : null;
+  }
+
   function showSavedWorkout(w, scroll = true) {
+    const last = lastWorkoutComment(w);
+    const extra = last ? `
+      <div class="last-note workout-last-note">
+        <div class="last-note-text"><span class="last-note-label">Last time you did this workout (${fmtShortDate(last.date, last.date.slice(0, 4) !== todayStr().slice(0, 4))}):</span> ${escHtml(last.comment)}</div>
+      </div>` : '';
     renderWorkoutResult(
       `Today: ${escHtml(w.name)}`,
       w.exercises.map(resolveExercise),
       {
         label: 'Clear',
         onClick: () => {
+          const dw = getDayWorkouts()[todayStr()];
+          if (dw?.comment && !confirm(`Clear today's workout? Its comment will be deleted too:\n\n"${dw.comment}"`)) return;
           setTodayPickId(null);
           renderSavedWorkouts();
           document.getElementById('picked-result').innerHTML = '';
@@ -1589,12 +1862,19 @@
       },
       scroll,
       w.note,
-      'picked-result'
+      'picked-result',
+      extra
     );
     document.querySelector('#picked-result .result-title')?.classList.add('shiny-text');
   }
 
   document.getElementById('saved-workouts').addEventListener('click', e => {
+    const edit = e.target.closest('[data-editwid]');
+    if (edit) {
+      const w = getSavedWorkouts().find(x => x.id === edit.dataset.editwid);
+      if (w) openWorkoutSheet(w);
+      return;
+    }
     const del = e.target.closest('[data-delwid]');
     if (del) {
       const id = del.dataset.delwid;
@@ -1615,9 +1895,17 @@
     showSavedWorkout(w);
   });
 
-  function openWorkoutSheet() {
-    document.getElementById('w-name').value = '';
-    document.getElementById('w-exercises').value = '';
+  let editingWorkoutId = null;
+
+  // With a saved workout, edits it (keeping its id so past comments stay linked)
+  function openWorkoutSheet(w = null) {
+    editingWorkoutId = w ? w.id : null;
+    document.getElementById('workout-sheet-title').textContent = w ? 'Edit Workout' : 'New Workout';
+    document.getElementById('w-save-btn').textContent = w ? 'Save Changes' : 'Save Workout';
+    document.getElementById('w-name').value = w ? w.name : '';
+    document.getElementById('w-exercises').value = w
+      ? w.exercises.map(e => typeof e === 'string' ? e : e.name).join('\n')
+      : '';
     document.getElementById('overlay').classList.add('open');
     document.getElementById('workout-sheet').classList.add('open');
     setTimeout(() => document.getElementById('w-name').focus(), 350);
@@ -1628,7 +1916,7 @@
     document.getElementById('workout-sheet').classList.remove('open');
   }
 
-  document.getElementById('open-workout-sheet-btn').addEventListener('click', openWorkoutSheet);
+  document.getElementById('open-workout-sheet-btn').addEventListener('click', () => openWorkoutSheet());
   document.getElementById('w-cancel-btn').addEventListener('click', closeWorkoutSheet);
 
   document.getElementById('w-save-btn').addEventListener('click', () => {
@@ -1641,8 +1929,24 @@
     if (!list.length) { document.getElementById('w-exercises').focus(); return; }
 
     const saved = getSavedWorkouts();
-    saved.push({ id: String(Date.now()), name, exercises: list });
-    saveSavedWorkouts(saved);
+    const existing = editingWorkoutId && saved.find(x => x.id === editingWorkoutId);
+    if (existing) {
+      // Keep any {name, details} items whose name is still in the list
+      const old = new Map(existing.exercises.map(e => [normName(typeof e === 'string' ? e : e.name), e]));
+      existing.name = name;
+      existing.exercises = list.map(l => {
+        const o = old.get(normName(l));
+        return o && typeof o === 'object' ? { ...o, name: l } : l;
+      });
+      saveSavedWorkouts(saved);
+      if (getTodayPickId() === existing.id) {
+        setTodayPickId(existing.id); // refresh today's copy of the exercise list
+        showSavedWorkout(existing, false);
+      }
+    } else {
+      saved.push({ id: String(Date.now()), name, exercises: list });
+      saveSavedWorkouts(saved);
+    }
     renderSavedWorkouts();
     closeWorkoutSheet();
   });
@@ -1771,39 +2075,40 @@
     // New format: sets is an array
     if (Array.isArray(entry.sets) && entry.sets.length) {
       if (bw) {
-        const reps = entry.sets.map(s => s.reps ?? '?').join(' / ');
+        const reps = entry.sets.map(s => escHtml(s?.reps ?? '?')).join(' / ');
         return `<span class="badge badge-equip">${reps} reps</span>`;
       }
-      const str = entry.sets.map(s => `${s.weight ?? '?'}×${s.reps ?? '?'}`).join(' &nbsp;/&nbsp; ');
+      const str = entry.sets.map(s => `${escHtml(s?.weight ?? '?')}×${escHtml(s?.reps ?? '?')}`).join(' &nbsp;/&nbsp; ');
       return `<span class="badge badge-muscle" style="letter-spacing:0">${str}</span>`;
     }
     // Old format: sets and reps are numbers
-    if (entry.weight) return `<span class="badge badge-muscle">${entry.weight} lbs</span>${entry.sets || entry.reps ? `<span class="badge badge-equip">${entry.sets ?? '—'}&times;${entry.reps ?? '—'}</span>` : ''}`;
-    if (entry.sets || entry.reps) return `<span class="badge badge-equip">${entry.sets ?? '—'} sets &times; ${entry.reps ?? '—'} reps</span>`;
+    const v = x => escHtml(x ?? '—');
+    if (entry.weight) return `<span class="badge badge-muscle">${v(entry.weight)} lbs</span>${entry.sets || entry.reps ? `<span class="badge badge-equip">${v(entry.sets)}&times;${v(entry.reps)}</span>` : ''}`;
+    if (entry.sets || entry.reps) return `<span class="badge badge-equip">${v(entry.sets)} sets &times; ${v(entry.reps)} reps</span>`;
     return '';
   }
 
   function renderDayWorkoutCard(date, dw, dayEntries, used) {
     let done = 0;
     const rows = dw.exercises.map(name => {
-      const logged = dayEntries.filter(e => e.exercise.toLowerCase() === name.toLowerCase());
+      const logged = dayEntries.filter(e => normName(e.exercise) === normName(name));
       logged.forEach(e => used.add(e.id));
       if (logged.length) done++;
       return `
         <div class="jw-row${logged.length ? ' done' : ''}">
           <div class="jw-row-top">
             <span class="jw-check">${logged.length ? '&#10003;' : ''}</span>
-            <span class="jw-name">${escHtml(name)}</span>
+            <span class="jw-name"><span class="ex-link" data-progress="${escAttr(name)}">${escHtml(name)}</span></span>
             <button class="jw-log-btn" data-log-ex="${escAttr(name)}" data-log-date="${date}">+ Log</button>
           </div>
-          ${lastLoggedLine({ name }, date).replace('class="workout-last"', 'class="workout-last jw-last"')}
+          ${lastLoggedLine({ name }, date, 'jw-last')}
           ${logged.map(e => `
-            <div class="jw-logged">
+            <div class="jw-logged" data-entry-id="${escAttr(e.id)}">
               <div class="journal-meta">
-                <span class="badge badge-equip">${equipBadgeLabel(e.weightType)}</span>
+                <span class="badge badge-equip">${escHtml(equipBadgeLabel(e.weightType))}</span>
                 ${formatSetsDisplay(e)}
               </div>
-              <button class="journal-delete" data-id="${e.id}" aria-label="Delete">&#x2715;</button>
+              <button class="journal-delete" data-id="${escAttr(e.id)}" aria-label="Delete">&#x2715;</button>
             </div>
             ${e.comment ? `<div class="journal-comment">${escHtml(e.comment)}</div>` : ''}`).join('')}
         </div>`;
@@ -1818,6 +2123,8 @@
           </div>
           <button class="journal-delete" data-dwdate="${date}" aria-label="Remove workout">&#x2715;</button>
         </div>
+        ${dw.comment ? `<div class="jw-comment">${escHtml(dw.comment)}</div>` : ''}
+        <button class="small-btn jw-comment-btn" data-dwcomment="${date}">${dw.comment ? 'Edit comment' : '+ Add comment'}</button>
         ${rows}
       </div>`;
   }
@@ -1842,7 +2149,7 @@
 
     let html = '';
     for (const date of sortedDates) {
-      const allDayEntries = entries.filter(e => e.date === date);
+      const allDayEntries = entries.filter(e => e.date === date).sort((a, b) => entryOrder(b, a));
       const used = new Set();
       const workoutCard = dayWorkouts[date]
         ? renderDayWorkoutCard(date, dayWorkouts[date], allDayEntries, used)
@@ -1852,13 +2159,13 @@
         <div class="date-label">${formatDateLabel(date)}</div>
         ${workoutCard}
         ${dayEntries.map(entry => `
-          <div class="journal-card">
+          <div class="journal-card" data-entry-id="${escAttr(entry.id)}">
             <div class="journal-card-top">
-              <div class="journal-exercise">${entry.exercise}</div>
-              <button class="journal-delete" data-id="${entry.id}" aria-label="Delete">&#x2715;</button>
+              <div class="journal-exercise"><span class="ex-link" data-progress="${escAttr(entry.exercise)}">${escHtml(entry.exercise)}</span></div>
+              <button class="journal-delete" data-id="${escAttr(entry.id)}" aria-label="Delete">&#x2715;</button>
             </div>
             <div class="journal-meta">
-              <span class="badge badge-equip">${equipBadgeLabel(entry.weightType)}</span>
+              <span class="badge badge-equip">${escHtml(equipBadgeLabel(entry.weightType))}</span>
               ${formatSetsDisplay(entry)}
             </div>
             ${entry.comment ? `<div class="journal-comment">${escHtml(entry.comment)}</div>` : ''}
@@ -1870,23 +2177,34 @@
   }
 
   function escHtml(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
   function escAttr(str) {
     return escHtml(str).replace(/"/g, '&quot;');
   }
 
   document.getElementById('journal-list').addEventListener('click', e => {
+    if (e.target.closest('.last-comment')) return; // just expands (handled globally)
+
+    const link = e.target.closest('.ex-link[data-progress]');
+    if (link) { openProgress(link.dataset.progress); return; }
+
     const logBtn = e.target.closest('.jw-log-btn[data-log-ex]');
     if (logBtn) {
       openSheet({ exercise: logBtn.dataset.logEx, date: logBtn.dataset.logDate });
       return;
     }
 
+    const commentBtn = e.target.closest('[data-dwcomment]');
+    if (commentBtn) { openDwCommentSheet(commentBtn.dataset.dwcomment); return; }
+
     const dwBtn = e.target.closest('.journal-delete[data-dwdate]');
     if (dwBtn) {
       const date = dwBtn.dataset.dwdate;
-      if (!confirm('Remove this workout from the day? Exercises you already logged will stay.')) return;
+      const comment = getDayWorkouts()[date]?.comment;
+      const msg = 'Remove this workout from the day? Exercises you already logged will stay.' +
+        (comment ? `\n\nYour comment on this workout will be deleted:\n"${comment}"` : '');
+      if (!confirm(msg)) return;
       const map = getDayWorkouts();
       delete map[date];
       saveDayWorkouts(map);
@@ -1900,12 +2218,52 @@
     }
 
     const btn = e.target.closest('.journal-delete[data-id]');
-    if (!btn) return;
-    const id = btn.dataset.id;
-    const entries = getJournal().filter(en => en.id !== id);
-    saveJournal(entries);
-    renderCalendar();
+    if (btn) {
+      const id = btn.dataset.id;
+      const entries = getJournal().filter(en => en.id !== id);
+      saveJournal(entries);
+      renderCalendar();
+      renderJournal();
+      refreshAfterJournalChange();
+      return;
+    }
+
+    // Tap an entry to edit it
+    const card = e.target.closest('[data-entry-id]');
+    if (card) openSheet({ editId: card.dataset.entryId });
+  });
+
+  // ── Workout comment sheet ──────────────────────────────
+  let dwCommentDate = null;
+
+  function openDwCommentSheet(date) {
+    const dw = getDayWorkouts()[date];
+    if (!dw) return;
+    dwCommentDate = date;
+    document.getElementById('dwc-title').textContent = dw.comment ? 'Edit Comment' : 'Add Comment';
+    document.getElementById('dwc-label').textContent = `${dw.name} \u00b7 ${formatDateLabel(date)}`;
+    document.getElementById('dwc-text').value = dw.comment || '';
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('dw-comment-sheet').classList.add('open');
+    setTimeout(() => document.getElementById('dwc-text').focus(), 350);
+  }
+
+  function closeDwCommentSheet() {
+    document.getElementById('overlay').classList.remove('open');
+    document.getElementById('dw-comment-sheet').classList.remove('open');
+  }
+
+  document.getElementById('dwc-cancel-btn').addEventListener('click', closeDwCommentSheet);
+  document.getElementById('dwc-save-btn').addEventListener('click', () => {
+    const map = getDayWorkouts();
+    const dw = map[dwCommentDate];
+    if (dw) {
+      const text = document.getElementById('dwc-text').value.trim();
+      if (text) dw.comment = text; else delete dw.comment;
+      saveDayWorkouts(map);
+    }
     renderJournal();
+    closeDwCommentSheet();
   });
 
   // ── Add Entry Sheet ────────────────────────────────────
@@ -1913,7 +2271,7 @@
     const all = Object.values(exercises).flat();
     const names = [...new Set(all.map(ex => ex.name))].sort();
     document.getElementById('exercise-datalist').innerHTML =
-      names.map(n => `<option value="${n}">`).join('');
+      names.map(n => `<option value="${escAttr(n)}">`).join('');
   }
 
   function todayStr() {
@@ -1943,9 +2301,9 @@
     document.getElementById('sets-container').innerHTML = formSets.map((s, i) => `
       <div class="set-row">
         <span class="set-label">Set ${i + 1}</span>
-        ${!bw ? `<input class="field-input set-weight-input" type="number" placeholder="lbs" value="${s.weight}" min="0" step="2.5" inputmode="decimal" />
+        ${!bw ? `<input class="field-input set-weight-input" type="number" placeholder="lbs" value="${escAttr(s.weight)}" min="0" step="2.5" inputmode="decimal" />
                  <span class="set-x">×</span>` : ''}
-        <input class="field-input set-reps-input" type="number" placeholder="reps" value="${s.reps}" min="1" step="1" inputmode="numeric" />
+        <input class="field-input set-reps-input" type="number" placeholder="reps" value="${escAttr(s.reps)}" min="1" step="1" inputmode="numeric" />
         ${formSets.length > 1 ? `<button type="button" class="set-remove" data-idx="${i}">&#x2715;</button>` : ''}
       </div>`).join('');
 
@@ -1981,38 +2339,68 @@
     return null;
   }
 
+  let editingEntryId = null;
+
+  // Sets to start a log with: max(planned sets, last session's sets, 1) rows,
+  // each filled with last session's weight/reps where there was one.
+  function prefillSets(exercise, date, last) {
+    const lastSets = last ? last.sets : [];
+    const count = Math.max(plannedSetCount(exercise, date) || 0, lastSets.length, 1);
+    return Array.from({ length: count }, (_, i) => ({
+      weight: lastSets[i]?.weight ?? '',
+      reps:   lastSets[i]?.reps ?? ''
+    }));
+  }
+
+  // Read-only "Last time:" note above the Comment field
+  function showLastNote(last) {
+    const box = document.getElementById('f-last-note');
+    if (!last?.comment) { box.style.display = 'none'; return; }
+    document.getElementById('f-last-note-label').textContent = `Last time (${fmtShortDate(last.date)}):`;
+    document.getElementById('f-last-note-text').textContent = last.comment;
+    box.style.display = '';
+  }
+
+  function setWeightType(wtype) {
+    document.querySelectorAll('.wtype-pill').forEach(p => p.classList.remove('on'));
+    (document.querySelector(`.wtype-pill[data-wtype="${CSS.escape(wtype || '')}"]`) ||
+     document.querySelector('.wtype-pill[data-wtype="bodyweight"]')).classList.add('on');
+  }
+
   // prefill: { exercise, date } — used by "+ Log" on a day's workout card
+  //          { editId }        — edit an existing journal entry
   function openSheet(prefill = {}) {
-    const exercise = prefill.exercise || '';
-    document.getElementById('f-date').value = prefill.date || todayStr();
+    const editing = prefill.editId ? getJournal().find(e => e.id === prefill.editId) : null;
+    editingEntryId = editing ? editing.id : null;
+    document.getElementById('entry-sheet-title').textContent = editing ? 'Edit Entry' : 'Log Workout';
+    document.getElementById('save-btn').textContent = editing ? 'Save Changes' : 'Save Entry';
+
+    const exercise = editing ? editing.exercise : (prefill.exercise || '');
+    const date = editing ? editing.date : (prefill.date || todayStr());
+    document.getElementById('f-date').value = date;
     document.getElementById('f-exercise').value = exercise;
-    document.getElementById('f-comment').value = '';
+    // Never prefill the comment from last time, so it isn't re-saved by accident
+    document.getElementById('f-comment').value = editing ? (editing.comment || '') : '';
 
     // Weight type: what you used last time, else the library's equipment, else bodyweight
-    // Sets: one row per planned set in the day's workout, filled in with
-    // last session's weights and reps so you only change what's different
     let wtype = 'bodyweight';
     formSets = [{ weight: '', reps: '' }];
-    if (exercise) {
-      const date = prefill.date || todayStr();
-      const last = getLastLogged(exercise, date);
-      const lib  = resolveExercise(exercise);
-      wtype = last?.weightType || lib.equipment || 'bodyweight';
-      const lastSets = last && Array.isArray(last.sets) ? last.sets : [];
-      const count = plannedSetCount(exercise, date) || lastSets.length || 1;
-      formSets = Array.from({ length: count }, (_, i) => ({
-        weight: lastSets[i]?.weight ?? '',
-        reps:   lastSets[i]?.reps ?? ''
-      }));
+    const last = exercise ? getLastSession(exercise, date, editingEntryId) : null;
+    if (editing) {
+      const sets = entrySets(editing);
+      wtype = editing.weightType || (sets.some(s => s.weight) ? 'dumbbell' : 'bodyweight');
+      if (sets.length) formSets = sets.map(s => ({ weight: s.weight ?? '', reps: s.reps ?? '' }));
+    } else if (exercise) {
+      wtype = last?.weightType || resolveExercise(exercise).equipment || 'bodyweight';
+      formSets = prefillSets(exercise, date, last);
     }
-    document.querySelectorAll('.wtype-pill').forEach(p => p.classList.remove('on'));
-    (document.querySelector(`.wtype-pill[data-wtype="${wtype}"]`) ||
-     document.querySelector('.wtype-pill[data-wtype="bodyweight"]')).classList.add('on');
-
+    setWeightType(wtype);
+    showLastNote(last);
     renderSetRows();
 
     document.getElementById('overlay').classList.add('open');
     document.getElementById('entry-sheet').classList.add('open');
+    if (editing) return; // don't pop the keyboard when just looking at an entry
     setTimeout(() => {
       const target = exercise
         ? document.querySelector('#sets-container .field-input')
@@ -2020,6 +2408,29 @@
       target?.focus();
     }, 350);
   }
+
+  // Typing/picking an exercise in a fresh log: show its last comment, and
+  // fill in last session's sets if you haven't entered any yet.
+  function onExerciseChosen() {
+    if (editingEntryId) return;
+    const exercise = document.getElementById('f-exercise').value.trim();
+    const date = document.getElementById('f-date').value || todayStr();
+    const last = exercise ? getLastSession(exercise, date) : null;
+    showLastNote(last);
+    syncFormSets();
+    if (!last || formSets.some(s => String(s.weight) !== '' || String(s.reps) !== '')) return;
+    setWeightType(last.weightType);
+    formSets = prefillSets(exercise, date, last);
+    renderSetRows();
+  }
+  document.getElementById('f-exercise').addEventListener('change', onExerciseChosen);
+
+  document.getElementById('f-last-copy').addEventListener('click', () => {
+    const ta = document.getElementById('f-comment');
+    const text = document.getElementById('f-last-note-text').textContent;
+    ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n' + text : text;
+    ta.focus();
+  });
 
   function closeSheet() {
     document.getElementById('overlay').classList.remove('open');
@@ -2054,8 +2465,7 @@
       }))
       .filter(s => s.reps !== null || s.weight !== null);
 
-    const entry = {
-      id:         String(Date.now()),
+    const fields = {
       date:       document.getElementById('f-date').value || todayStr(),
       exercise,
       weightType,
@@ -2064,26 +2474,385 @@
     };
 
     const entries = getJournal();
-    entries.push(entry);
+    const idx = editingEntryId ? entries.findIndex(en => en.id === editingEntryId) : -1;
+    if (idx >= 0) {
+      // Update in place, keeping the id and any other fields. An old-format
+      // entry becomes the new format, so drop its numeric weight/reps.
+      const updated = { ...entries[idx], ...fields };
+      delete updated.weight;
+      delete updated.reps;
+      entries[idx] = updated;
+    } else {
+      entries.push({ id: String(Date.now()), ...fields });
+    }
     saveJournal(entries);
+    editingEntryId = null;
     renderCalendar();
     renderJournal();
     updateFilterBar();
+    refreshAfterJournalChange();
     closeSheet();
   });
 
+  // ── Progress ──────────────────────────────────────────
+  const METRICS = {
+    top:       { label: 'Top set',    unit: 'lbs'  },
+    e1rm:      { label: 'Est. 1RM',   unit: 'lbs'  },
+    volume:    { label: 'Volume',     unit: 'lbs'  },
+    maxReps:   { label: 'Max reps',   unit: 'reps' },
+    totalReps: { label: 'Total reps', unit: 'reps' }
+  };
+  const WEIGHTED_METRICS = ['top', 'e1rm', 'volume'];
+  const BODYWEIGHT_METRICS = ['maxReps', 'totalReps'];
+  const RANGES = [['1M', 1], ['3M', 3], ['6M', 6], ['All', 0]];
+  const progState = { key: null, name: '', metric: null, range: 'All' };
+
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const dateTime = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+  const fmtNum = v => v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
+
+  function isWeightedEntry(e) {
+    if (e.weightType) return e.weightType !== 'bodyweight';
+    return entrySets(e).some(s => s.weight > 0); // old entries may not say
+  }
+
+  // Every exercise with at least one journal entry, most recently logged first,
+  // named the way it was written most recently
+  function loggedExerciseList() {
+    const map = new Map();
+    for (const e of getJournal().filter(e => e.date).sort(entryOrder)) {
+      const key = normName(e.exercise);
+      if (!key) continue;
+      if (!map.has(key)) map.set(key, { key, name: String(e.exercise).trim(), count: 0 });
+      map.get(key).count++;
+    }
+    return [...map.values()];
+  }
+
+  // One day's value for a metric, from all of that day's sets (null if none count)
+  function dayValue(sets, metric) {
+    const w  = sets.filter(s => s.weight > 0);
+    const wr = w.filter(s => s.reps > 0);
+    const r  = sets.filter(s => s.reps > 0);
+    switch (metric) {
+      case 'top':       return w.length ? Math.max(...w.map(s => s.weight)) : null;
+      case 'e1rm':      return wr.length ? Math.max(...wr.map(s => s.weight * (1 + s.reps / 30))) : null; // Epley
+      case 'volume':    return wr.length ? wr.reduce((t, s) => t + s.weight * s.reps, 0) : null;
+      case 'maxReps':   return r.length ? Math.max(...r.map(s => s.reps)) : null;
+      case 'totalReps': return r.length ? r.reduce((t, s) => t + s.reps, 0) : null;
+    }
+    return null;
+  }
+
+  // Entries for an exercise, and its days (sets combined) for charting.
+  // Weighted if any weighted entry has a weight; then bodyweight entries are left out.
+  function progressData(key) {
+    const entries = getJournal().filter(e => e.date && normName(e.exercise) === key);
+    const weightedEntries = entries.filter(isWeightedEntry);
+    const weighted = weightedEntries.some(e => entrySets(e).some(s => s.weight > 0));
+    const used = weighted ? weightedEntries : entries;
+    const byDay = new Map();
+    for (const e of used) {
+      if (!byDay.has(e.date)) byDay.set(e.date, []);
+      byDay.get(e.date).push(...entrySets(e));
+    }
+    const days = [...byDay].sort((a, b) => a[0].localeCompare(b[0])).map(([date, sets]) => ({ date, sets }));
+    return { entries, weighted, skipped: entries.length - used.length, days };
+  }
+
+  function rangeStart(months) {
+    if (!months) return '';
+    const now = new Date();
+    return ymd(new Date(now.getFullYear(), now.getMonth() - months, now.getDate()));
+  }
+
+  function niceTicks(lo, hi, count, integer) {
+    const raw = (hi - lo) / count;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const f = raw / mag;
+    let step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+    if (integer) step = Math.max(1, Math.round(step));
+    const start = Math.floor(lo / step) * step;
+    const ticks = [];
+    for (let v = start; v < hi + step * 0.999; v += step) ticks.push(Math.round(v * 1000) / 1000);
+    if (ticks.length < 2) ticks.push(ticks[0] + step);
+    return ticks;
+  }
+
+  const compactNum = v => Math.abs(v) >= 10000 ? (Math.round(v / 100) / 10) + 'k' : fmtNum(v);
+
+  // Line chart as inline SVG. Drawn at the container's pixel width so text stays crisp.
+  function chartSvg(points, metric, width) {
+    const W = Math.max(240, Math.round(width)), H = 210;
+    const pad = { l: 40, r: 14, t: 14, b: 26 };
+    const vals = points.map(p => p.value);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (lo === hi) { const d = Math.abs(lo) * 0.1 || 1; lo -= d; hi += d; }
+    if (lo < 0 && Math.min(...vals) >= 0) lo = 0;
+    const yt = niceTicks(lo, hi, 4, METRICS[metric].unit === 'reps');
+    const yMin = yt[0], yMax = yt[yt.length - 1];
+    const t0 = points[0].t, t1 = points[points.length - 1].t;
+    const x = t => pad.l + (t1 === t0 ? 0.5 : (t - t0) / (t1 - t0)) * (W - pad.l - pad.r);
+    const y = v => pad.t + (1 - (v - yMin) / (yMax - yMin)) * (H - pad.t - pad.b);
+    const bottom = H - pad.b;
+
+    const spanDays = Math.round((t1 - t0) / 86400000);
+    const n = Math.min(W < 340 ? 3 : 4, spanDays + 1);
+    const withYear = spanDays > 300 || new Date(t0).getFullYear() !== new Date().getFullYear();
+    const xLabel = t => new Date(t).toLocaleDateString('en-US', withYear ? { month: 'short', year: '2-digit' } : { month: 'short', day: 'numeric' });
+    const xt = n < 2 ? [t0] : Array.from({ length: n }, (_, i) => t0 + (t1 - t0) * i / (n - 1));
+
+    const coords = points.map(p => [x(p.t), y(p.value)]);
+    const line = coords.map(([cx, cy], i) => `${i ? 'L' : 'M'}${cx.toFixed(1)},${cy.toFixed(1)}`).join(' ');
+    const area = `${line} L${coords[coords.length - 1][0].toFixed(1)},${bottom} L${coords[0][0].toFixed(1)},${bottom} Z`;
+    const r = points.length > 40 ? 2.5 : 3.5;
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"
+           aria-label="${escAttr(METRICS[metric].label)} over time, ${points.length} sessions">
+        <defs>
+          <linearGradient id="prog-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" class="chart-area-top"/><stop offset="100%" class="chart-area-bottom"/>
+          </linearGradient>
+        </defs>
+        ${yt.map(v => `
+          <line class="chart-grid" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>
+          <text class="chart-tick" x="${pad.l - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${compactNum(v)}</text>`).join('')}
+        <line class="chart-axis" x1="${pad.l}" x2="${W - pad.r}" y1="${bottom}" y2="${bottom}"/>
+        ${xt.map((t, i) => `
+          <text class="chart-tick" x="${x(t).toFixed(1)}" y="${H - 8}"
+                text-anchor="${xt.length === 1 ? 'middle' : i === 0 ? 'start' : i === xt.length - 1 ? 'end' : 'middle'}">${xLabel(t)}</text>`).join('')}
+        <path d="${area}" fill="url(#prog-grad)"/>
+        <path class="chart-line" d="${line}"/>
+        <line class="chart-guide" id="chart-guide" y1="${pad.t}" y2="${bottom}" x1="-10" x2="-10"/>
+        ${coords.map(([cx, cy], i) => `<circle class="chart-dot" data-i="${i}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}"/>`).join('')}
+      </svg>
+      <div class="chart-tip" id="chart-tip" style="display:none"></div>`;
+  }
+
+  // Tap / hover anywhere on the chart: highlight the nearest day and show its value
+  function wireChart(wrap, points, metric) {
+    const svg = wrap.querySelector('svg');
+    const tip = wrap.querySelector('#chart-tip');
+    const guide = wrap.querySelector('#chart-guide');
+    const dots = [...svg.querySelectorAll('.chart-dot')];
+    const W = svg.viewBox.baseVal.width;
+
+    function show(i) {
+      const dot = dots[i], p = points[i];
+      dots.forEach(d => d.classList.toggle('on', d === dot));
+      const cx = dot.cx.baseVal.value, cy = dot.cy.baseVal.value;
+      guide.setAttribute('x1', cx); guide.setAttribute('x2', cx);
+      tip.innerHTML = `<b>${fmtNum(p.value)} ${METRICS[metric].unit}</b><span>${fmtShortDate(p.date, true)}</span>`;
+      tip.style.display = '';
+      // SVG elements have no offsetLeft/Top: position from the bounding boxes
+      const sr = svg.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      const scale = sr.width / W;
+      const left = sr.left - wr.left + cx * scale, top = sr.top - wr.top + cy * scale;
+      const half = tip.offsetWidth / 2;
+      tip.style.left = Math.min(Math.max(left, half + 2), wrap.clientWidth - half - 2) + 'px';
+      const above = top - tip.offsetHeight - 10;
+      tip.style.top = (above >= 0 ? above : top + 12) + 'px';
+    }
+    function hide() {
+      tip.style.display = 'none';
+      dots.forEach(d => d.classList.remove('on'));
+      guide.setAttribute('x1', -10); guide.setAttribute('x2', -10);
+    }
+    function nearest(e) {
+      const rect = svg.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (W / rect.width);
+      let best = 0;
+      dots.forEach((d, i) => {
+        if (Math.abs(d.cx.baseVal.value - px) < Math.abs(dots[best].cx.baseVal.value - px)) best = i;
+      });
+      return best;
+    }
+    svg.addEventListener('pointerdown', e => show(nearest(e)));
+    svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(nearest(e)); });
+    svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  }
+
+  function statTile(label, valueHtml, sub = '') {
+    return `<div class="stat-tile">
+      <div class="stat-label">${label}</div>
+      <div class="stat-value">${valueHtml}</div>
+      ${sub ? `<div class="stat-sub">${sub}</div>` : ''}
+    </div>`;
+  }
+
+  function renderProgress() {
+    const list = loggedExerciseList();
+    const picker = document.getElementById('prog-picker');
+    const detail = document.getElementById('prog-detail');
+
+    if (!progState.key && list.length) { progState.key = list[0].key; progState.name = list[0].name; }
+    const listed = list.find(x => x.key === progState.key);
+    if (listed) progState.name = listed.name;
+
+    const q = normName(document.getElementById('prog-search').value);
+    const shown = list.filter(x => !q || x.key.includes(q));
+    picker.innerHTML = !list.length
+      ? '<p class="saved-empty">Exercises show up here once you log them in the Journal.</p>'
+      : shown.length
+        ? shown.map(x => `<button class="toggle-pill${x.key === progState.key ? ' on' : ''}" data-pkey="${escAttr(x.key)}">${escHtml(x.name)}</button>`).join('')
+        : '<p class="saved-empty">No logged exercises match.</p>';
+
+    if (!progState.key) { detail.innerHTML = ''; return; }
+
+    const data = progressData(progState.key);
+    const metrics = data.weighted ? WEIGHTED_METRICS : BODYWEIGHT_METRICS;
+    if (!metrics.includes(progState.metric)) progState.metric = metrics[0];
+    const metric = progState.metric, unit = METRICS[metric].unit;
+    const since = rangeStart(RANGES.find(r => r[0] === progState.range)?.[1] || 0);
+
+    const allPoints = data.days
+      .map(d => ({ date: d.date, t: dateTime(d.date), value: dayValue(d.sets, metric) }))
+      .filter(p => p.value !== null);
+    const points = allPoints.filter(p => p.date >= since);
+
+    const pills = (items, attr, current) => items.map(([val, label]) =>
+      `<button class="toggle-pill${val === current ? ' on' : ''}" data-${attr}="${val}">${label}</button>`).join('');
+
+    let tiles = '';
+    if (points.length) {
+      const cur = points[points.length - 1];
+      const best = allPoints.reduce((b, p) => p.value > b.value ? p : b, allPoints[0]);
+      let change = statTile('Change', '—', 'Needs 2+ days');
+      if (points.length >= 2) {
+        const first = points[0], diff = cur.value - first.value;
+        const cls = diff > 0 ? 'stat-up' : diff < 0 ? 'stat-down' : '';
+        const sign = diff > 0 ? '+' : diff < 0 ? '−' : '±';
+        const pct = first.value ? `<span class="${cls}">${sign}${fmtNum(Math.abs(diff / first.value * 100))}%</span> &middot; ` : '';
+        change = statTile('Change',
+          `<span class="${cls}">${sign}${fmtNum(Math.abs(diff))}</span><span class="stat-unit">${unit}</span>`,
+          `${pct}${fmtShortDate(first.date)}`);
+      }
+      tiles = `<div class="stat-tiles">
+        ${statTile('Current', `${fmtNum(cur.value)}<span class="stat-unit">${unit}</span>`, fmtShortDate(cur.date))}
+        ${statTile('Best', `${fmtNum(best.value)}<span class="stat-unit">${unit}</span>`, fmtShortDate(best.date, best.date.slice(0, 4) !== todayStr().slice(0, 4)))}
+        ${change}
+      </div>`;
+    }
+
+    let chart;
+    if (!data.entries.length) {
+      chart = `<div class="chart-empty">No sessions logged for &ldquo;${escHtml(progState.name)}&rdquo; yet.<br>Log it in the Journal and your progress will show up here.</div>`;
+    } else if (points.length < 2) {
+      chart = `<div class="chart-empty">${points.length
+        ? 'Only one day logged in this range.<br>Log another session to start a trend line.'
+        : allPoints.length ? 'No sessions in this range.<br>Try a longer range.' : 'Not enough data for this chart yet.'}</div>`;
+    } else {
+      chart = '<div class="chart-wrap" id="prog-chart"></div>';
+    }
+
+    const sessionDays = [...new Set(data.entries.map(e => e.date))]
+      .filter(d => d >= since)
+      .sort((a, b) => b.localeCompare(a));
+    const sessions = sessionDays.map(date => {
+      const dayEntries = data.entries.filter(e => e.date === date).sort((a, b) => entryOrder(b, a));
+      return `<div class="journal-card prog-session">
+        <div class="prog-session-date">${formatDateLabel(date)}</div>
+        ${dayEntries.map(e => `<div class="prog-entry" data-entry-id="${escAttr(e.id)}">
+          <div class="journal-meta">
+            ${e.weightType ? `<span class="badge badge-equip">${escHtml(equipBadgeLabel(e.weightType))}</span>` : ''}
+            ${formatSetsDisplay(e)}
+          </div>
+          ${e.comment ? `<div class="journal-comment">${escHtml(e.comment)}</div>` : ''}
+        </div>`).join('')}
+      </div>`;
+    }).join('');
+
+    detail.innerHTML = `
+      <div class="prog-title">${escHtml(progState.name)}</div>
+      ${data.entries.length ? `
+      <div class="prog-toggles">
+        <div class="toggle-grid">${pills(metrics.map(m => [m, METRICS[m].label]), 'metric', metric)}</div>
+        <div class="toggle-grid">${pills(RANGES.map(([r]) => [r, r]), 'range', progState.range)}</div>
+      </div>
+      ${data.weighted && data.skipped ? `<div class="prog-note">Showing weighted sessions only. ${data.skipped} bodyweight ${data.skipped === 1 ? 'entry isn’t' : 'entries aren’t'} charted.</div>` : ''}` : ''}
+      ${tiles}
+      ${chart}
+      ${sessions ? `<div class="section-title">Sessions</div><div class="exercise-list">${sessions}</div>` : ''}`;
+
+    const wrap = document.getElementById('prog-chart');
+    if (wrap) {
+      const cs = getComputedStyle(wrap);
+      const width = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      wrap.innerHTML = chartSvg(points, metric, width);
+      wireChart(wrap, points, metric);
+      lastChartWidth = window.innerWidth;
+    }
+  }
+
+  // Jump here from an exercise name in the Library or Journal
+  function openProgress(name) {
+    progState.key = normName(name);
+    progState.name = String(name).trim();
+    progState.metric = null;
+    document.getElementById('prog-search').value = '';
+    showTab('progress-screen');
+    const screen = document.getElementById('progress-screen');
+    const lenis = lenisByScreen.get(screen);
+    if (lenis) lenis.scrollTo(0, { immediate: true }); else screen.scrollTop = 0;
+    const picker = document.getElementById('prog-picker');
+    const on = picker.querySelector('.toggle-pill.on');
+    if (on) picker.scrollTop = on.offsetTop - 4;
+  }
+
+  document.getElementById('prog-search').addEventListener('input', renderProgress);
+
+  document.getElementById('progress-screen').addEventListener('click', e => {
+    const pick = e.target.closest('[data-pkey]');
+    if (pick) {
+      progState.key = pick.dataset.pkey;
+      progState.metric = null;
+      renderProgress();
+      return;
+    }
+    const m = e.target.closest('[data-metric]');
+    if (m) { progState.metric = m.dataset.metric; renderProgress(); return; }
+    const r = e.target.closest('[data-range]');
+    if (r) { progState.range = r.dataset.range; renderProgress(); return; }
+    const entry = e.target.closest('[data-entry-id]');
+    if (entry) openSheet({ editId: entry.dataset.entryId });
+  });
+
+  // Redraw the chart at the new width (ignores height-only changes, like the keyboard opening)
+  let lastChartWidth = 0, resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (window.innerWidth === lastChartWidth) return;
+      if (document.getElementById('progress-screen').classList.contains('active')) renderProgress();
+    }, 150);
+  });
+
   // ── Tab switching ──────────────────────────────────────
-  document.getElementById('tab-bar').addEventListener('click', e => {
-    const btn = e.target.closest('.tab-btn[data-tab]');
-    if (!btn) return;
-    const target = btn.dataset.tab;
+  function showTab(target) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(target).classList.add('active');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
     if (target === 'journal-screen') { renderCalendar(); renderJournal(); updateFilterBar(); }
+    if (target === 'progress-screen') renderProgress();
+    if (target === 'gen-screen') {
+      const pick = getTodayPickId();
+      const w = pick && getAllWorkouts().find(x => x.id === pick);
+      if (w) showSavedWorkout(w, false); // pick up any newly logged "Last" lines
+    }
     animateIn(document.getElementById(target));
+  }
+
+  document.getElementById('tab-bar').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn[data-tab]');
+    if (btn) showTab(btn.dataset.tab);
   });
+
+  // Keep other views in step after an entry is added, edited or deleted
+  function refreshAfterJournalChange() {
+    renderLibrary();
+    if (document.getElementById('progress-screen').classList.contains('active')) renderProgress();
+  }
 
   // ══ Effects adapted from React Bits (github.com/DavidHDev/react-bits) ══
   // Copyright (c) 2026 David Haz — MIT + Commons Clause. See THIRD_PARTY_NOTICES.md
